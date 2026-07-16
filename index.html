@@ -1253,6 +1253,12 @@ function doPost(e) {
 
     <!-- APPLICATION CODE & LOGIC -->
     <script>
+        // ==========================================================
+        // KONFIGURASI UTAMA: GOOGLE APPS SCRIPT WEB APP API URL
+        // ==========================================================
+        // Sila tampal URL Web App Google Apps Script anda di bawah:
+        const API_URL = "https://script.google.com/macros/s/AKfycbxpe8TOFAcegVdhAlJi1xjGw1IQLuFXcSSZ4bG3bME-NooMuWzJmscFcABzDCcfpnkKpA/exec";
+
         // System Config and Application State (Simulates API DB & dynamic local persistence)
         let state = {
             admin: {
@@ -1299,6 +1305,13 @@ function doPost(e) {
         // Initialize state on start
         window.addEventListener('DOMContentLoaded', () => {
             loadLocalState();
+            
+            // Mengatasi tetapan dalaman sekiranya API_URL telah diisi oleh pembangun
+            if (typeof API_URL !== 'undefined' && API_URL !== "PASTE_APPS_SCRIPT_URL" && API_URL.trim() !== "") {
+                state.admin.apiURL = API_URL;
+                state.admin.useAPI = true;
+            }
+            
             syncFrontendUI();
             if (state.admin.useAPI && state.admin.apiURL) {
                 fetchFromGoogleSheets();
