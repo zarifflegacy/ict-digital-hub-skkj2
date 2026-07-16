@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICT Digital Hub - Zariff Legacy</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Inter & Plus Jakarta Sans) -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#b9defe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        },
+                        darkBg: '#0b1329',
+                        darkCard: '#1c2541',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .heading-font {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.05);
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(59, 130, 246, 0.5);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(37, 99, 235, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-darkBg dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
+
+    <!-- NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 bg-white/85 dark:bg-darkBg/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="bg-gradient-to-tr from-brand-600 to-cyan-500 text-white p-2.5 rounded-xl shadow-lg shadow-brand-500/20">
+                        <i class="fa-solid fa-laptop-code text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="heading-font text-xl font-extrabold tracking-tight bg-gradient-to-r from-brand-600 to-cyan-500 bg-clip-text text-transparent">ICT DIGITAL HUB</span>
+                        <p class="text-xs text-slate-400 dark:text-slate-500 font-medium">Zariff Legacy &bull; 2026</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex space-x-1">
+                    <button onclick="switchTab('utama')" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-brand-600 dark:text-brand-500 bg-brand-50 dark:bg-brand-900/20" data-tab="utama">Utama</button>
+                    <button onclick="switchTab('profil')" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" data-tab="profil">Profil ICT</button>
+                    <button onclick="switchTab('keselamatan')" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" data-tab="keselamatan">Keselamatan Siber</button>
+                    <button onclick="switchTab('galeri')" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" data-tab="galeri">Galeri Poster</button>
+                    <button onclick="switchTab('sumber')" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" data-tab="sumber">Sumber Digital</button>
+                    <button onclick="switchTab('ai')" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" data-tab="ai">AI Hub</button>
+                </nav>
+
+                <!-- Action Controls -->
+                <div class="hidden lg:flex items-center space-x-3">
+                    <!-- Dark/Light Toggle -->
+                    <button onclick="toggleDarkMode()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:ring-2 hover:ring-brand-500 transition-all">
+                        <i id="theme-icon" class="fa-solid fa-moon text-lg"></i>
+                    </button>
+                    <!-- Admin Login -->
+                    <button onclick="openAdminModal()" class="flex items-center space-x-2 bg-gradient-to-r from-brand-600 to-brand-700 hover:from-brand-700 hover:to-brand-800 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-lg shadow-brand-600/10 hover:shadow-brand-600/25 transition-all transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <span>Admin Portal</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="lg:hidden flex items-center space-x-2">
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 mr-1">
+                        <i id="theme-icon-mobile" class="fa-solid fa-moon"></i>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="text-slate-600 dark:text-slate-300 p-2 rounded-lg focus:outline-none hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <i id="mobile-menu-burger" class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-darkBg px-4 py-4 space-y-2">
+            <button onclick="switchTab('utama'); toggleMobileMenu()" class="mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold text-brand-600 bg-brand-50 dark:bg-brand-900/20" data-tab="utama">Utama</button>
+            <button onclick="switchTab('profil'); toggleMobileMenu()" class="mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300" data-tab="profil">Profil ICT</button>
+            <button onclick="switchTab('keselamatan'); toggleMobileMenu()" class="mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300" data-tab="keselamatan">Keselamatan Siber</button>
+            <button onclick="switchTab('galeri'); toggleMobileMenu()" class="mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300" data-tab="galeri">Galeri Poster</button>
+            <button onclick="switchTab('sumber'); toggleMobileMenu()" class="mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300" data-tab="sumber">Sumber Digital</button>
+            <button onclick="switchTab('ai'); toggleMobileMenu()" class="mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300" data-tab="ai">AI Hub</button>
+            <hr class="border-slate-200 dark:border-slate-800 my-2">
+            <button onclick="openAdminModal(); toggleMobileMenu()" class="flex items-center justify-center space-x-2 w-full bg-brand-600 text-white py-3 rounded-lg text-sm font-semibold">
+                <i class="fa-solid fa-user-shield"></i>
+                <span>Admin Portal</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN BODY CONTENT CONTAINER -->
+    <main class="flex-grow">
+        <!-- TAB 1: UTAMA (HOME) -->
+        <section id="tab-utama" class="tab-content">
+            <!-- Hero Banner -->
+            <div class="relative bg-gradient-to-br from-brand-900 via-slate-900 to-indigo-950 text-white py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+                <!-- Background decorative grid -->
+                <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px]"></div>
+                <div class="absolute -top-40 -right-40 w-96 h-96 bg-brand-500/20 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl"></div>
+                
+                <div class="relative max-w-7xl mx-auto text-center">
+                    <span id="hero-badge" class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold bg-brand-500/10 text-brand-300 border border-brand-500/20 mb-6 uppercase tracking-wider">
+                        <i class="fa-solid fa-school-flag mr-2"></i> ICT Hub Pembelajaran Sekolah
+                    </span>
+                    <h1 id="hero-title" class="heading-font text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6">
+                        Pusat Akses & Digitalisasi Sekolah
+                    </h1>
+                    <p id="hero-subtitle" class="max-w-2xl mx-auto text-base sm:text-lg text-slate-300 mb-8 font-light leading-relaxed">
+                        Gerbang pintar warga sekolah ke arah pemerkasaan literasi teknologi, inovasi pendidikan, dan kebestarian pembelajaran digital era global.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                        <a href="https://moe-dl.edu.my" target="_blank" class="w-full sm:w-auto inline-flex items-center justify-center space-x-3 bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-600 hover:to-amber-700 text-slate-950 px-8 py-4 rounded-xl font-bold shadow-xl shadow-yellow-500/10 transition-all transform hover:-translate-y-1">
+                            <i class="fa-solid fa-graduation-cap text-lg"></i>
+                            <span>Portal DELIMa KPM</span>
+                        </a>
+                        <button onclick="switchTab('sumber')" class="w-full sm:w-auto inline-flex items-center justify-center space-x-3 bg-white/10 hover:bg-white/20 border border-white/20 text-white px-8 py-4 rounded-xl font-bold transition-all transform hover:-translate-y-1">
+                            <span>Akses Sumber Digital</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Announcements & Vision / Mission -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <!-- Announcements Marquee Ticker -->
+                <div id="announcement-ticker-container" class="mb-12 bg-amber-50 border border-amber-200 dark:bg-amber-950/20 dark:border-amber-900/30 rounded-2xl p-4 flex items-center space-x-3">
+                    <span class="bg-amber-500 text-slate-950 text-xs font-bold px-3 py-1 rounded-lg uppercase tracking-wider flex items-center shrink-0">
+                        <i class="fa-solid fa-bullhorn mr-1.5 animate-bounce"></i> Terkini
+                    </span>
+                    <div class="overflow-hidden relative w-full h-6">
+                        <div id="ticker-text" class="absolute whitespace-nowrap animate-marquee font-medium text-amber-900 dark:text-amber-200 text-sm">
+                            Sistem dalam proses migrasi &bull; Sila pastikan kata laluan ID DELIMa anda dikemaskini secara berkala &bull; Sertai pertandingan Poster Siber IT bermula minggu hadapan!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                    <!-- Left: Vision / Mission -->
+                    <div class="lg:col-span-1 space-y-8">
+                        <div>
+                            <h2 class="heading-font text-2xl font-bold text-slate-900 dark:text-white flex items-center mb-6">
+                                <span class="w-1.5 h-6 bg-brand-500 rounded-full mr-3"></span>Visi & Misi
+                            </h2>
+                            <div class="space-y-6">
+                                <div class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-md">
+                                    <div class="w-10 h-10 bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 rounded-xl flex items-center justify-center mb-4">
+                                        <i class="fa-solid fa-eye text-lg"></i>
+                                    </div>
+                                    <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Visi ICT Sekolah</h3>
+                                    <p id="visi-text" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-light">
+                                        Melahirkan modal insan kreatif, celik teknologi maklumat serta kompeten mendepani cabaran industri digital global masa hadapan.
+                                    </p>
+                                </div>
+                                <div class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-md">
+                                    <div class="w-10 h-10 bg-cyan-100 dark:bg-cyan-900/40 text-cyan-600 dark:text-cyan-400 rounded-xl flex items-center justify-center mb-4">
+                                        <i class="fa-solid fa-rocket text-lg"></i>
+                                    </div>
+                                    <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Misi ICT Sekolah</h3>
+                                    <p id="misi-text" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-light">
+                                        Menyediakan infrastruktur digital yang kondusif serta membudayakan teknologi dalam pengurusan, penyampaian, dan amalan pembelajaran aktif pelajar.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Announcements Board -->
+                    <div class="lg:col-span-2">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="heading-font text-2xl font-bold text-slate-900 dark:text-white flex items-center">
+                                <span class="w-1.5 h-6 bg-cyan-500 rounded-full mr-3"></span>Papan Pengumuman
+                            </h2>
+                        </div>
+                        <div id="announcements-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Digital Statistics Section -->
+                <div class="mt-20">
+                    <h2 class="heading-font text-2xl font-bold text-slate-900 dark:text-white mb-8 text-center">
+                        Statistik Penggunaan Digital Sekolah
+                    </h2>
+                    <div id="stats-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                    <!-- CSS Charts and Bars visual indicators -->
+                    <div class="mt-8 bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-md">
+                        <h3 class="font-bold text-lg mb-4 text-slate-900 dark:text-white flex items-center">
+                            <i class="fa-solid fa-chart-bar text-brand-500 mr-2"></i> Analisis Aliran Aktiviti Digital
+                        </h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                                    <span>Purata Penggunaan Mingguan Chromebook</span>
+                                    <span>88%</span>
+                                </div>
+                                <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-3">
+                                    <div class="bg-brand-500 h-3 rounded-full transition-all duration-1000" style="width: 88%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                                    <span>Sesi Kelas Berasaskan Google Classroom</span>
+                                    <span>75%</span>
+                                </div>
+                                <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-3">
+                                    <div class="bg-cyan-500 h-3 rounded-full transition-all duration-1000" style="width: 75%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                                    <span>Aktiviti Gamifikasi & Kuiz Digital (Kahoot, Wordwall)</span>
+                                    <span>92%</span>
+                                </div>
+                                <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-3">
+                                    <div class="bg-emerald-500 h-3 rounded-full transition-all duration-1000" style="width: 92%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: PROFIL ICT -->
+        <section id="tab-profil" class="tab-content hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-500 dark:text-brand-400 text-xs font-bold tracking-widest uppercase">STRUKTUR & STRATEGI</span>
+                <h1 class="heading-font text-3xl sm:text-4xl font-extrabold mt-2 text-slate-900 dark:text-white">Profil ICT Sekolah</h1>
+                <p class="text-slate-500 dark:text-slate-400 mt-3 font-light">Kenali struktur kepimpinan jawatankuasa ICT kami, piagam pelanggan, serta program tindakan jangka masa pendek dan panjang.</p>
+            </div>
+
+            <!-- Org Chart (Carta Organisasi) -->
+            <div class="mb-20">
+                <h2 class="heading-font text-2xl font-bold text-slate-900 dark:text-white text-center mb-10 flex items-center justify-center">
+                    <i class="fa-solid fa-sitemap text-brand-500 mr-3"></i> Carta Organisasi Jawatankuasa ICT
+                </h2>
+                <!-- Modular Grid Architecture for Org Chart -->
+                <div class="space-y-8">
+                    <!-- Penasihat / Pengerusi -->
+                    <div class="flex flex-col items-center">
+                        <div class="bg-gradient-to-tr from-brand-600 to-indigo-600 text-white p-5 rounded-2xl shadow-xl w-72 text-center transform hover:scale-105 transition-all">
+                            <span class="text-xs bg-white/20 text-white font-bold px-3 py-1 rounded-full uppercase">Pengerusi</span>
+                            <h3 class="font-bold text-lg mt-2 heading-font">Pn. Hajah Aminah binti Yusuf</h3>
+                            <p class="text-xs text-brand-100 mt-1">Pengetua Cemerlang</p>
+                        </div>
+                        <div class="w-0.5 h-8 bg-slate-300 dark:bg-slate-700"></div>
+                    </div>
+
+                    <!-- Timbalan Pengerusi -->
+                    <div class="flex flex-col items-center">
+                        <div class="bg-white dark:bg-darkCard border border-slate-200 dark:border-slate-800 p-5 rounded-2xl shadow-md w-72 text-center transform hover:scale-105 transition-all">
+                            <span class="text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-bold px-3 py-1 rounded-full uppercase">Naib Pengerusi 1</span>
+                            <h3 class="font-bold text-base mt-2 text-slate-900 dark:text-white heading-font">En. Ahmad Rozali bin Hussin</h3>
+                            <p class="text-xs text-slate-400 mt-1">GPK Pentadbiran</p>
+                        </div>
+                        <div class="w-0.5 h-8 bg-slate-300 dark:bg-slate-700"></div>
+                    </div>
+
+                    <!-- Penyelaras / Setiausaha -->
+                    <div class="flex flex-col items-center">
+                        <div class="bg-gradient-to-tr from-cyan-500 to-emerald-500 text-white p-5 rounded-2xl shadow-xl w-72 text-center transform hover:scale-105 transition-all">
+                            <span class="text-xs bg-white/20 text-white font-bold px-3 py-1 rounded-full uppercase">Penyelaras ICT</span>
+                            <h3 id="profile-coordinator-name" class="font-bold text-base mt-2 heading-font">En. Zariff Daniel</h3>
+                            <p class="text-xs text-brand-50 mt-1">Pegawai ICT Sekolah</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Piagam Pelanggan (Client Charter) -->
+            <div class="mb-20 bg-white dark:bg-darkCard p-8 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-md">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="heading-font text-2xl font-bold text-slate-900 dark:text-white text-center mb-8 flex items-center justify-center">
+                        <i class="fa-solid fa-handshake-angle text-cyan-500 mr-3"></i> Piagam Pelanggan ICT
+                    </h2>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 p-1.5 rounded-lg mr-3 shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </span>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base">Memastikan kesediaan makmal komputer dan rangkaian internet berada pada tahap optimum sekurang-kurangnya 95% sepanjang waktu pengajaran.</p>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 p-1.5 rounded-lg mr-3 shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </span>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base">Memberi maklum balas dan memulakan tindakan pembaikan perkakasan yang rosak dalam tempoh 24 jam selepas aduan diterima.</p>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 p-1.5 rounded-lg mr-3 shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </span>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base">Menyediakan bimbingan serta latihan pembestarian digital berkala kepada guru dan pelajar bagi memacu kelancaran pembelajaran interaktif.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Short Term & Long Term Plans (Rancangan Jangka Pendek & Jangka Panjang) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Jangka Pendek -->
+                <div class="bg-slate-100/50 dark:bg-slate-800/20 p-8 rounded-2xl border border-slate-200 dark:border-slate-800">
+                    <h3 class="heading-font text-xl font-bold text-slate-900 dark:text-white mb-6 flex items-center">
+                        <i class="fa-solid fa-calendar-day text-brand-500 mr-2.5"></i> Rancangan Jangka Pendek
+                    </h3>
+                    <div id="plans-short-term" class="space-y-4">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Jangka Panjang -->
+                <div class="bg-slate-100/50 dark:bg-slate-800/20 p-8 rounded-2xl border border-slate-200 dark:border-slate-800">
+                    <h3 class="heading-font text-xl font-bold text-slate-900 dark:text-white mb-6 flex items-center">
+                        <i class="fa-solid fa-calendar-days text-cyan-500 mr-2.5"></i> Rancangan Jangka Panjang
+                    </h3>
+                    <div id="plans-long-term" class="space-y-4">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: SUDUT KESELAMATAN SIBER -->
+        <section id="tab-keselamatan" class="tab-content hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-rose-500 dark:text-rose-400 text-xs font-bold tracking-widest uppercase">AMALAN TERBAIK & KESEDARAN</span>
+                <h1 class="heading-font text-3xl sm:text-4xl font-extrabold mt-2 text-slate-900 dark:text-white">Sudut Keselamatan Siber</h1>
+                <p class="text-slate-500 dark:text-slate-400 mt-3 font-light">Ketahui amalan terbaik untuk melindungi keselamatan data peribadi dan etika pelayaran di alam maya.</p>
+            </div>
+
+            <!-- Grid of 6 Cybersecurity Topics -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1: Internet Selamat -->
+                <div class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 rounded-xl flex items-center justify-center mb-4 text-xl">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="heading-font font-bold text-lg text-slate-900 dark:text-white mb-2">Internet Selamat</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 font-light leading-relaxed mb-4">Pastikan sambungan peranti anda dilindungi dan hanya layari laman web yang mempunyai protokol selamat (HTTPS).</p>
+                    <span class="text-xs text-blue-500 font-semibold uppercase tracking-wider">Langkah Utama: Semak URL Web</span>
+                </div>
+
+                <!-- Card 2: Panduan Kata Laluan -->
+                <div class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-12 h-12 bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 rounded-xl flex items-center justify-center mb-4 text-xl">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+                    <h3 class="heading-font font-bold text-lg text-slate-900 dark:text-white mb-2">Panduan Kata Laluan</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 font-light leading-relaxed mb-4">Gunakan kombinasi sekurang-kurangnya 12 aksara merangkumi huruf besar, kecil, angka, dan simbol bagi mengelak penggodaman.</p>
+                    <span class="text-xs text-amber-500 font-semibold uppercase tracking-wider">Kekuatan: Lemah, Sederhana, Kuat</span>
+                </div>
+
+                <!-- Card 3: Anti Buli Siber -->
+                <div class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-12 h-12 bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 rounded-xl flex items-center justify-center mb-4 text-xl">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </div>
+                    <h3 class="heading-font font-bold text-lg text-slate-900 dark:text-white mb-2">Anti Buli Siber</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 font-light leading-relaxed mb-4">Jangan membalas atau memprovokasi komen negatif di internet. Ambil tangkapan skrin dan laporkan kepada guru atau pentadbir siber.</p>
+                    <span class="text-xs text-rose-500 font-semibold uppercase tracking-wider">Tindakan: Simpan Bukti & Lapor</span>
+                </div>
+
+                <!-- Card 4: Anti Scam & Phishing -->
+                <div class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-12 h-12 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 rounded-xl flex items-center justify-center mb-4 text-xl">
+                        <i class="fa-solid fa-user-ninja"></i>
+                    </div>
+                    <h3 class="heading-font font-bold text-lg text-slate-900 dark:text-white mb-2">Anti Scam & Penipuan</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 font-light leading-relaxed mb-4">Berhati-hati dengan panggilan, emel, atau pesanan SMS yang menawarkan wang, cabutan bertuah, atau ugutan yang meragukan.</p>
+                    <span class="text-xs text-emerald-500 font-semibold uppercase tracking-wider">Langkah: Sahkan Melalui Talian Rasmi</span>
+                </div>
+
+                <!-- Card 5: Keselamatan Media Sosial -->
+                <div class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 rounded-xl flex items-center justify-center mb-4 text-xl">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+                    <h3 class="heading-font font-bold text-lg text-slate-900 dark:text-white mb-2">Keselamatan Media Sosial</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 font-light leading-relaxed mb-4">Kawal ketat tetapan privasi akaun anda. Jangan sesekali mendedahkan lokasi semasa, alamat rumah, atau jadual harian.</p>
+                    <span class="text-xs text-purple-500 font-semibold uppercase tracking-wider">Prinsip: Saring Sebelum Kongsi</span>
+                </div>
+
+                <!-- Card 6: Kesedaran Siber Am -->
+                <div class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-12 h-12 bg-cyan-100 dark:bg-cyan-900/40 text-cyan-600 dark:text-cyan-400 rounded-xl flex items-center justify-center mb-4 text-xl">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </div>
+                    <h3 class="heading-font font-bold text-lg text-slate-900 dark:text-white mb-2">Kesedaran Siber Am</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 font-light leading-relaxed mb-4">Digital footprint bersifat kekal selamanya. Pupuk tabiat sihat sewaktu melayari web sebagai cerminan akhlak murni di alam fizikal.</p>
+                    <span class="text-xs text-cyan-500 font-semibold uppercase tracking-wider">Kesedaran: Jejak Digital Kekal</span>
+                </div>
+            </div>
+
+            <!-- Password Strength Testing Tool (Bonus Widget) -->
+            <div class="mt-16 bg-gradient-to-r from-brand-900 to-indigo-950 text-white p-8 rounded-3xl shadow-xl">
+                <div class="max-w-2xl mx-auto text-center">
+                    <h3 class="heading-font text-xl font-bold mb-2">Alat Uji Kekuatan Kata Laluan</h3>
+                    <p class="text-xs text-slate-300 mb-6">Uji secara rawak keselamatan kata laluan anda di bawah (Data dijamin selamat dan tidak disimpan).</p>
+                    <div class="relative max-w-md mx-auto">
+                        <input type="password" id="pw-tester" oninput="checkPasswordStrength()" placeholder="Taip kata laluan percubaan..." class="w-full px-5 py-3.5 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div class="mt-4 flex justify-center items-center space-x-2">
+                        <div id="strength-meter-bar" class="w-32 h-2.5 bg-white/10 rounded-full overflow-hidden">
+                            <div id="strength-fill" class="h-full bg-slate-500 w-0 transition-all duration-300"></div>
+                        </div>
+                        <span id="strength-label" class="text-xs font-bold uppercase text-slate-400">Tiada input</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: GALERI POSTER (IT) -->
+        <section id="tab-galeri" class="tab-content hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-emerald-500 dark:text-emerald-400 text-xs font-bold tracking-widest uppercase">SUMBER VISUAL & INFOGRAFIK</span>
+                <h1 class="heading-font text-3xl sm:text-4xl font-extrabold mt-2 text-slate-900 dark:text-white">Galeri Poster & Maklumat IT</h1>
+                <p class="text-slate-500 dark:text-slate-400 mt-3 font-light">Koleksi poster grafik berkualiti tinggi yang sarat dengan panduan digital, asas perkakasan komputer, dan tip produktiviti IT.</p>
+            </div>
+
+            <!-- Interactive Filters & Search -->
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-8">
+                <div class="flex flex-wrap gap-2 w-full md:w-auto">
+                    <button onclick="filterPosters('semua')" class="poster-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-brand-500 text-white shadow-lg shadow-brand-500/20" data-filter="semua">Semua</button>
+                    <button onclick="filterPosters('panduan')" class="poster-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-darkCard text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" data-filter="panduan">Panduan IT</button>
+                    <button onclick="filterPosters('perkakasan')" class="poster-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-darkCard text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" data-filter="perkakasan">Perkakasan</button>
+                    <button onclick="filterPosters('keselamatan')" class="poster-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-darkCard text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" data-filter="keselamatan">Keselamatan</button>
+                </div>
+                <div class="relative w-full md:w-72">
+                    <input type="text" id="poster-search-input" onkeyup="searchPosters()" placeholder="Cari tajuk poster..." class="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-darkCard border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-xs"></i>
+                </div>
+            </div>
+
+            <!-- Poster Grid -->
+            <div id="posters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Populated dynamically -->
+            </div>
+        </section>
+
+        <!-- TAB 5: SUMBER DIGITAL MURID -->
+        <section id="tab-sumber" class="tab-content hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-indigo-500 dark:text-indigo-400 text-xs font-bold tracking-widest uppercase">PORTAL & PLATFORM</span>
+                <h1 class="heading-font text-3xl sm:text-4xl font-extrabold mt-2 text-slate-900 dark:text-white">Sumber Digital Murid</h1>
+                <p class="text-slate-500 dark:text-slate-400 mt-3 font-light">Pusat pautan sehenti untuk mengakses gerbang pembelajaran digital rasmi, kuiz gamifikasi, dan bahan buku teks elektronik.</p>
+            </div>
+
+            <!-- Main Resource Hub Buttons (DELIMa, Google Classroom, Books) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <a href="https://moe-dl.edu.my" target="_blank" class="flex items-center space-x-5 bg-gradient-to-tr from-brand-600 to-indigo-600 text-white p-6 rounded-3xl shadow-xl shadow-brand-500/10 hover:shadow-brand-500/25 transition-all transform hover:-translate-y-1">
+                    <div class="w-14 h-14 bg-white/15 rounded-2xl flex items-center justify-center text-3xl shrink-0">
+                        <i class="fa-solid fa-desktop"></i>
+                    </div>
+                    <div>
+                        <h3 class="heading-font font-bold text-lg leading-tight">DELIMa KPM</h3>
+                        <p class="text-xs text-brand-100 mt-1">Sistem Pengurusan Pembelajaran utama di bawah naungan KPM.</p>
+                    </div>
+                </a>
+
+                <a href="https://textbook.moe.gov.my" target="_blank" class="flex items-center space-x-5 bg-gradient-to-tr from-emerald-600 to-teal-500 text-white p-6 rounded-3xl shadow-xl shadow-emerald-500/10 hover:shadow-emerald-500/25 transition-all transform hover:-translate-y-1">
+                    <div class="w-14 h-14 bg-white/15 rounded-2xl flex items-center justify-center text-3xl shrink-0">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <div>
+                        <h3 class="heading-font font-bold text-lg leading-tight">Buku Teks Digital</h3>
+                        <p class="text-xs text-emerald-100 mt-1">Platform muat turun semua siri buku teks digital rasmi sekolah.</p>
+                    </div>
+                </a>
+
+                <a href="https://classroom.google.com" target="_blank" class="flex items-center space-x-5 bg-gradient-to-tr from-amber-500 to-yellow-600 text-slate-950 p-6 rounded-3xl shadow-xl shadow-amber-500/10 hover:shadow-amber-500/25 transition-all transform hover:-translate-y-1">
+                    <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center text-3xl shrink-0">
+                        <i class="fa-brands fa-google"></i>
+                    </div>
+                    <div>
+                        <h3 class="heading-font font-bold text-lg leading-tight">Google Classroom</h3>
+                        <p class="text-xs text-slate-800 mt-1 font-medium">Bilik darjah maya untuk penyelesaian tugasan dan modul.</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Google Classroom links by Class (Mengikut Kelas) -->
+            <div class="mb-16">
+                <h2 class="heading-font text-xl font-bold text-slate-900 dark:text-white mb-6 flex items-center">
+                    <span class="w-1 bg-yellow-500 h-5 rounded-full mr-2.5"></span> Pautan Google Classroom Mengikut Aliran Kelas
+                </h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                    <a href="https://classroom.google.com" target="_blank" class="bg-white dark:bg-darkCard border border-slate-100 dark:border-slate-800 p-4 rounded-2xl text-center shadow-sm hover:ring-2 hover:ring-brand-500 transition-all">
+                        <div class="w-8 h-8 bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 rounded-lg flex items-center justify-center mx-auto mb-2 text-sm font-bold">T1</div>
+                        <span class="text-sm font-bold text-slate-800 dark:text-white">Tingkatan 1</span>
+                    </a>
+                    <a href="https://classroom.google.com" target="_blank" class="bg-white dark:bg-darkCard border border-slate-100 dark:border-slate-800 p-4 rounded-2xl text-center shadow-sm hover:ring-2 hover:ring-brand-500 transition-all">
+                        <div class="w-8 h-8 bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 rounded-lg flex items-center justify-center mx-auto mb-2 text-sm font-bold">T2</div>
+                        <span class="text-sm font-bold text-slate-800 dark:text-white">Tingkatan 2</span>
+                    </a>
+                    <a href="https://classroom.google.com" target="_blank" class="bg-white dark:bg-darkCard border border-slate-100 dark:border-slate-800 p-4 rounded-2xl text-center shadow-sm hover:ring-2 hover:ring-brand-500 transition-all">
+                        <div class="w-8 h-8 bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 rounded-lg flex items-center justify-center mx-auto mb-2 text-sm font-bold">T3</div>
+                        <span class="text-sm font-bold text-slate-800 dark:text-white">Tingkatan 3</span>
+                    </a>
+                    <a href="https://classroom.google.com" target="_blank" class="bg-white dark:bg-darkCard border border-slate-100 dark:border-slate-800 p-4 rounded-2xl text-center shadow-sm hover:ring-2 hover:ring-brand-500 transition-all">
+                        <div class="w-8 h-8 bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 rounded-lg flex items-center justify-center mx-auto mb-2 text-sm font-bold">T4</div>
+                        <span class="text-sm font-bold text-slate-800 dark:text-white">Tingkatan 4</span>
+                    </a>
+                    <a href="https://classroom.google.com" target="_blank" class="bg-white dark:bg-darkCard border border-slate-100 dark:border-slate-800 p-4 rounded-2xl text-center shadow-sm hover:ring-2 hover:ring-brand-500 transition-all">
+                        <div class="w-8 h-8 bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 rounded-lg flex items-center justify-center mx-auto mb-2 text-sm font-bold">T5</div>
+                        <span class="text-sm font-bold text-slate-800 dark:text-white">Tingkatan 5</span>
+                    </a>
+                    <a href="https://classroom.google.com" target="_blank" class="bg-white dark:bg-darkCard border border-slate-100 dark:border-slate-800 p-4 rounded-2xl text-center shadow-sm hover:ring-2 hover:ring-brand-500 transition-all">
+                        <div class="w-8 h-8 bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 rounded-lg flex items-center justify-center mx-auto mb-2 text-sm font-bold">Pra-U</div>
+                        <span class="text-sm font-bold text-slate-800 dark:text-white">Tingkatan 6</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Interactive Gamified Platforms (Quizizz, Wordwall, Kahoot) -->
+            <div>
+                <h2 class="heading-font text-xl font-bold text-slate-900 dark:text-white mb-6 flex items-center">
+                    <span class="w-1 bg-brand-500 h-5 rounded-full mr-2.5"></span> Portal Pembelajaran Berasaskan Main (Gamification)
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <a href="https://quizizz.com" target="_blank" class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 rounded-xl flex items-center justify-center text-2xl shrink-0">
+                            <i class="fa-solid fa-circle-question"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white leading-snug">Quizizz</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Kuiz aneka pilihan interaktif menarik.</p>
+                        </div>
+                    </a>
+
+                    <a href="https://wordwall.net" target="_blank" class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 rounded-xl flex items-center justify-center text-2xl shrink-0">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white leading-snug">Wordwall</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Padanan kata, silang kata, dan aktiviti interaktif.</p>
+                        </div>
+                    </a>
+
+                    <a href="https://kahoot.it" target="_blank" class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 rounded-xl flex items-center justify-center text-2xl shrink-0">
+                            <i class="fa-solid fa-medal"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white leading-snug">Kahoot!</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Permainan interaktif secara kompetitif di dalam kelas.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 6: AI DALAM PENDIDIKAN (AI HUB) -->
+        <section id="tab-ai" class="tab-content hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-cyan-500 dark:text-cyan-400 text-xs font-bold tracking-widest uppercase">TEKNOLOGI MASA DEPAN</span>
+                <h1 class="heading-font text-3xl sm:text-4xl font-extrabold mt-2 text-slate-900 dark:text-white">AI Dalam Pendidikan</h1>
+                <p class="text-slate-500 dark:text-slate-400 mt-3 font-light">Eksplorasi seleksi peranti Kepintaran Buatan (AI) terunggul untuk membantu penyelidikan, penciptaan visual, penjanaan muzik, dan kerja kreatif sekolah.</p>
+            </div>
+
+            <!-- List of AI Tools Grid -->
+            <div id="ai-hub-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- ChatGPT -->
+                <div class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-10 h-10 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 rounded-lg flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-950 dark:text-white heading-font">ChatGPT</h3>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-light leading-relaxed mb-4">Penjana teks, pembantu rujukan penyelidikan, dan pengaturcaraan kod serba boleh di bawah naungan OpenAI.</p>
+                    </div>
+                    <a href="https://chatgpt.com" target="_blank" class="w-full text-center bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/20 dark:hover:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 font-bold text-xs py-2 px-4 rounded-lg transition-all">Laman Web ChatGPT</a>
+                </div>
+
+                <!-- Gemini -->
+                <div class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-10 h-10 bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 rounded-lg flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-sparkles text-brand-500"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-950 dark:text-white heading-font">Google Gemini</h3>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-light leading-relaxed mb-4">Model multimodal pintar dari Google yang berintegrasi mantap dengan maklumat internet masa nyata.</p>
+                    </div>
+                    <a href="https://gemini.google.com" target="_blank" class="w-full text-center bg-brand-50 hover:bg-brand-100 dark:bg-brand-950/20 dark:hover:bg-brand-950/40 text-brand-600 dark:text-brand-400 font-bold text-xs py-2 px-4 rounded-lg transition-all">Laman Web Gemini</a>
+                </div>
+
+                <!-- NotebookLM -->
+                <div class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-10 h-10 bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 rounded-lg flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-book"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-950 dark:text-white heading-font">NotebookLM</h3>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-light leading-relaxed mb-4">Penganalisis nota penyelidikan pintar berasaskan sumber peribadi yang sangat ideal bagi analisis kertas penyelidikan.</p>
+                    </div>
+                    <a href="https://notebooklm.google" target="_blank" class="w-full text-center bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/20 dark:hover:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 font-bold text-xs py-2 px-4 rounded-lg transition-all">Laman Web NotebookLM</a>
+                </div>
+
+                <!-- Claude -->
+                <div class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-10 h-10 bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 rounded-lg flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-feather-pointed"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-950 dark:text-white heading-font">Claude AI</h3>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-light leading-relaxed mb-4">Sistem AI bertaraf dunia daripada Anthropic yang sangat pakar dalam penulisan ilmiah yang panjang lebar dan berkualiti tinggi.</p>
+                    </div>
+                    <a href="https://claude.ai" target="_blank" class="w-full text-center bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/20 dark:hover:bg-amber-950/40 text-amber-600 dark:text-amber-400 font-bold text-xs py-2 px-4 rounded-lg transition-all">Laman Web Claude</a>
+                </div>
+
+                <!-- Canva -->
+                <div class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-10 h-10 bg-fuchsia-100 dark:bg-fuchsia-900/40 text-fuchsia-600 dark:text-fuchsia-400 rounded-lg flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-palette"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-950 dark:text-white heading-font">Canva AI</h3>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-light leading-relaxed mb-4">Sistem penjanaan grafik pintar di dalam platform Canva yang menukarkan draf ringkas menjadi slaid premium.</p>
+                    </div>
+                    <a href="https://canva.com" target="_blank" class="w-full text-center bg-fuchsia-50 hover:bg-fuchsia-100 dark:bg-fuchsia-950/20 dark:hover:bg-fuchsia-950/40 text-fuchsia-600 dark:text-fuchsia-400 font-bold text-xs py-2 px-4 rounded-lg transition-all">Laman Web Canva</a>
+                </div>
+
+                <!-- Grok -->
+                <div class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-10 h-10 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-950 dark:text-white heading-font">Grok</h3>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-light leading-relaxed mb-4">AI pemprosesan masa nyata berkuasa tinggi berintegriti eksklusif dengan ekosistem media sosial X (Twitter).</p>
+                    </div>
+                    <a href="https://x.com" target="_blank" class="w-full text-center bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs py-2 px-4 rounded-lg transition-all">Laman Web Grok</a>
+                </div>
+
+                <!-- Meta AI -->
+                <div class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 rounded-lg flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-shapes"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-950 dark:text-white heading-font">Meta AI</h3>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-light leading-relaxed mb-4">Pembantu pintar interaktif bersepadu daripada Meta (Facebook, Instagram & WhatsApp) yang sangat pintar.</p>
+                    </div>
+                    <a href="https://meta.ai" target="_blank" class="w-full text-center bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/20 dark:hover:bg-blue-950/40 text-blue-600 dark:text-blue-400 font-bold text-xs py-2 px-4 rounded-lg transition-all">Laman Web Meta AI</a>
+                </div>
+
+                <!-- Perplexity -->
+                <div class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-10 h-10 bg-cyan-100 dark:bg-cyan-900/40 text-cyan-600 dark:text-cyan-400 rounded-lg flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-circle-question"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-950 dark:text-white heading-font">Perplexity</h3>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-light leading-relaxed mb-4">Enjin pencarian pintar berpandukan rujukan penuh pautan web yang sangat diyakini untuk tujuan rujukan pantas.</p>
+                    </div>
+                    <a href="https://perplexity.ai" target="_blank" class="w-full text-center bg-cyan-50 hover:bg-cyan-100 dark:bg-cyan-950/20 dark:hover:bg-cyan-950/40 text-cyan-600 dark:text-cyan-400 font-bold text-xs py-2 px-4 rounded-lg transition-all">Laman Web Perplexity</a>
+                </div>
+
+                <!-- Suno -->
+                <div class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-10 h-10 bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 rounded-lg flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-music"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-950 dark:text-white heading-font">Suno AI</h3>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-light leading-relaxed mb-4">Sistem penjanaan audio, runut bunyi latar, dan seni kata lagu berpandukan parameter deskriptif ringkas.</p>
+                    </div>
+                    <a href="https://suno.com" target="_blank" class="w-full text-center bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/20 dark:hover:bg-rose-950/40 text-rose-600 dark:text-rose-400 font-bold text-xs py-2 px-4 rounded-lg transition-all">Laman Web Suno</a>
+                </div>
+
+                <!-- Pixlr -->
+                <div class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-10 h-10 bg-teal-100 dark:bg-teal-900/40 text-teal-600 dark:text-teal-400 rounded-lg flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-crop-simple"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-950 dark:text-white heading-font">Pixlr AI</h3>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-light leading-relaxed mb-4">Platform manipulasi grafik digital atas talian yang dilengkapi fungsi pembuang latar belakang pintar dalam satu klik.</p>
+                    </div>
+                    <a href="https://pixlr.com" target="_blank" class="w-full text-center bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/20 dark:hover:bg-teal-950/40 text-teal-600 dark:text-teal-400 font-bold text-xs py-2 px-4 rounded-lg transition-all">Laman Web Pixlr</a>
+                </div>
+
+                <!-- Flow -->
+                <div class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-10 h-10 bg-orange-100 dark:bg-orange-900/40 text-orange-600 dark:text-orange-400 rounded-lg flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-diagram-project"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-950 dark:text-white heading-font">Flow AI</h3>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-light leading-relaxed mb-4">Alat pembinaan diagram langkah kerja cerdas berteraskan pangkalan teks deskriptif demi aliran projek yang lancar.</p>
+                    </div>
+                    <a href="https://flow.ai" target="_blank" class="w-full text-center bg-orange-50 hover:bg-orange-100 dark:bg-orange-950/20 dark:hover:bg-orange-950/40 text-orange-600 dark:text-orange-400 font-bold text-xs py-2 px-4 rounded-lg transition-all">Laman Web Flow</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 7: ADMIN PORTAL DASHBOARD (Hidden behind authentication) -->
+        <section id="tab-admin" class="tab-content hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center border-b border-slate-200 dark:border-slate-800 pb-6 mb-8 gap-4">
+                <div>
+                    <h1 class="heading-font text-3xl font-extrabold text-slate-900 dark:text-white">Panel Kawalan Pentadbir ICT</h1>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Uruskan semua kandungan laman web ICT Digital Hub serta integrasi pangkalan data Google Sheets secara langsung.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="logoutAdmin()" class="bg-rose-500 hover:bg-rose-600 text-white px-5 py-2.5 rounded-xl text-xs font-bold transition-all shadow-md">
+                        <i class="fa-solid fa-power-off mr-2"></i> Log Keluar
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                <!-- Admin Sidebar Navigation tabs inside Admin Panel -->
+                <div class="lg:col-span-1 space-y-1">
+                    <button onclick="switchAdminSubTab('banner')" class="admin-subtab-btn text-left w-full px-4 py-3 rounded-xl text-sm font-bold bg-brand-500 text-white flex items-center justify-between" data-subtab="banner">
+                        <span>Banner & Info Asas</span>
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                    <button onclick="switchAdminSubTab('pengumuman')" class="admin-subtab-btn text-left w-full px-4 py-3 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between" data-subtab="pengumuman">
+                        <span>Urus Pengumuman</span>
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                    <button onclick="switchAdminSubTab('statistik')" class="admin-subtab-btn text-left w-full px-4 py-3 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between" data-subtab="statistik">
+                        <span>Urus Statistik</span>
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                    <button onclick="switchAdminSubTab('profil-p')" class="admin-subtab-btn text-left w-full px-4 py-3 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between" data-subtab="profil-p">
+                        <span>Urus Profil & Perancangan</span>
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                    <button onclick="switchAdminSubTab('galeri-p')" class="admin-subtab-btn text-left w-full px-4 py-3 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between" data-subtab="galeri-p">
+                        <span>Urus Galeri Poster</span>
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                    <button onclick="switchAdminSubTab('keselamatan-p')" class="admin-subtab-btn text-left w-full px-4 py-3 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between" data-subtab="keselamatan-p">
+                        <span>Sistem Keselamatan Admin</span>
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                    <button onclick="switchAdminSubTab('developer')" class="admin-subtab-btn text-left w-full px-4 py-3 rounded-xl text-sm font-bold text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/20 flex items-center justify-between" data-subtab="developer">
+                        <span>Developer & Deployment</span>
+                        <i class="fa-solid fa-code text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Admin Dynamic Subtabs Panels -->
+                <div class="lg:col-span-3 bg-white dark:bg-darkCard p-8 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm">
+                    
+                    <!-- Subtab Panel: Banner & Info Asas -->
+                    <div id="admin-sub-banner" class="admin-panel-content space-y-6">
+                        <h3 class="heading-font text-xl font-bold mb-4 text-slate-900 dark:text-white">Kemaskini Banner Utama & Info Asas</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mb-2">Tajuk Utama Banner</label>
+                                <input type="text" id="inp-hero-title" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:ring-2 focus:ring-brand-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mb-2">Sub-Tajuk Banner</label>
+                                <input type="text" id="inp-hero-subtitle" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:ring-2 focus:ring-brand-500">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mb-2">Visi ICT Sekolah</label>
+                                <textarea id="inp-visi" rows="3" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:ring-2 focus:ring-brand-500"></textarea>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mb-2">Misi ICT Sekolah</label>
+                                <textarea id="inp-misi" rows="3" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:ring-2 focus:ring-brand-500"></textarea>
+                            </div>
+                        </div>
+
+                        <hr class="border-slate-100 dark:border-slate-800 my-6">
+                        <h3 class="heading-font text-xl font-bold mb-4 text-slate-900 dark:text-white">Maklumat Penyelaras ICT</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mb-2">Nama Penyelaras</label>
+                                <input type="text" id="inp-coord-name" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:ring-2 focus:ring-brand-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mb-2">Jawatan</label>
+                                <input type="text" id="inp-coord-role" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:ring-2 focus:ring-brand-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mb-2">No. Telefon</label>
+                                <input type="text" id="inp-coord-phone" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:ring-2 focus:ring-brand-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mb-2">Tempat Berkhidmat</label>
+                                <input type="text" id="inp-coord-station" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:ring-2 focus:ring-brand-500">
+                            </div>
+                        </div>
+                        <div class="flex justify-end pt-4">
+                            <button onclick="saveBannerConfig()" class="bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs px-6 py-3 rounded-xl transition-all shadow-md">Simpan Konfigurasi Asas</button>
+                        </div>
+                    </div>
+
+                    <!-- Subtab Panel: Urus Pengumuman -->
+                    <div id="admin-sub-pengumuman" class="admin-panel-content hidden space-y-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="heading-font text-xl font-bold text-slate-900 dark:text-white">Senarai Pengumuman</h3>
+                            <button onclick="openFormModal('announcement')" class="bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition-all">+ Tambah Pengumuman</button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs border-collapse">
+                                <thead>
+                                    <tr class="border-b border-slate-100 dark:border-slate-800 text-slate-400 dark:text-slate-500 uppercase">
+                                        <th class="py-3 px-4">Tajuk</th>
+                                        <th class="py-3 px-4">Kategori</th>
+                                        <th class="py-3 px-4">Tarikh</th>
+                                        <th class="py-3 px-4 text-center">Tindakan</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-announcements-body" class="divide-y divide-slate-50 dark:divide-slate-800/50">
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Subtab Panel: Urus Statistik -->
+                    <div id="admin-sub-statistik" class="admin-panel-content hidden space-y-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="heading-font text-xl font-bold text-slate-900 dark:text-white">Senarai Statistik</h3>
+                            <button onclick="openFormModal('statistic')" class="bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition-all">+ Tambah Statistik</button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs border-collapse">
+                                <thead>
+                                    <tr class="border-b border-slate-100 dark:border-slate-800 text-slate-400 dark:text-slate-500 uppercase">
+                                        <th class="py-3 px-4">Tajuk Indikator</th>
+                                        <th class="py-3 px-4">Jumlah (Nilai)</th>
+                                        <th class="py-3 px-4">Ikon</th>
+                                        <th class="py-3 px-4 text-center">Tindakan</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-statistics-body" class="divide-y divide-slate-50 dark:divide-slate-800/50">
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Subtab Panel: Urus Profil & Perancangan -->
+                    <div id="admin-sub-profil-p" class="admin-panel-content hidden space-y-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="heading-font text-xl font-bold text-slate-900 dark:text-white">Rancangan Tindakan Strategik</h3>
+                            <button onclick="openFormModal('plan')" class="bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition-all">+ Tambah Perancangan</button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs border-collapse">
+                                <thead>
+                                    <tr class="border-b border-slate-100 dark:border-slate-800 text-slate-400 dark:text-slate-500 uppercase">
+                                        <th class="py-3 px-4">Program / Strategik</th>
+                                        <th class="py-3 px-4">Jenis Perancangan</th>
+                                        <th class="py-3 px-4 text-center">Tindakan</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-plans-body" class="divide-y divide-slate-50 dark:divide-slate-800/50">
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Subtab Panel: Urus Galeri Poster -->
+                    <div id="admin-sub-galeri-p" class="admin-panel-content hidden space-y-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="heading-font text-xl font-bold text-slate-900 dark:text-white">Urus Poster Maklumat IT</h3>
+                            <button onclick="openFormModal('poster')" class="bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition-all">+ Tambah Poster</button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs border-collapse">
+                                <thead>
+                                    <tr class="border-b border-slate-100 dark:border-slate-800 text-slate-400 dark:text-slate-500 uppercase">
+                                        <th class="py-3 px-4">Tajuk Poster</th>
+                                        <th class="py-3 px-4">Kategori</th>
+                                        <th class="py-3 px-4">Pautan Grafik</th>
+                                        <th class="py-3 px-4 text-center">Tindakan</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-posters-body" class="divide-y divide-slate-50 dark:divide-slate-800/50">
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Subtab Panel: Sistem Keselamatan Admin -->
+                    <div id="admin-sub-keselamatan-p" class="admin-panel-content hidden space-y-6">
+                        <h3 class="heading-font text-xl font-bold mb-4 text-slate-900 dark:text-white">Kemaskini Profil Kredensial</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mb-2">Username Baru</label>
+                                <input type="text" id="inp-admin-username" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:ring-2 focus:ring-brand-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mb-2">Kata Laluan Baru</label>
+                                <input type="password" id="inp-admin-password" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:ring-2 focus:ring-brand-500">
+                            </div>
+                        </div>
+
+                        <hr class="border-slate-100 dark:border-slate-800 my-6">
+                        <h3 class="heading-font text-xl font-bold mb-2 text-slate-900 dark:text-white">Integrasi Integrasi Google Sheets API</h3>
+                        <p class="text-xs text-slate-400 mb-4 leading-relaxed">Masukkan alamat URL Web App hasil daripada pelaksanaan (deployment) Google Apps Script anda untuk menyelaraskan data laman web ini secara langsung dengan Google Sheets.</p>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mb-2">Apps Script URL (API_URL)</label>
+                                <input type="text" id="inp-api-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:ring-2 focus:ring-brand-500">
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <input type="checkbox" id="chk-use-api" class="w-4 h-4 text-brand-600 border-slate-300 rounded focus:ring-brand-500">
+                                <label for="chk-use-api" class="text-xs font-bold text-slate-500 dark:text-slate-400">Aktifkan Sambungan Google Sheets API secara Live</label>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end pt-4">
+                            <button onclick="saveAdminCredentialsAndAPI()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-6 py-3 rounded-xl transition-all shadow-md">Simpan Profil & Tetapan API</button>
+                        </div>
+                    </div>
+
+                    <!-- Subtab Panel: Developer Guide & Code Setup (All code requested is here) -->
+                    <div id="admin-sub-developer" class="admin-panel-content hidden space-y-6">
+                        <h3 class="heading-font text-xl font-bold text-slate-900 dark:text-white">Developer & Deployment Center</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Salin kod di bawah secara terus untuk membina infrastruktur penyelarasan pangkalan data Google Sheets & Google Apps Script API.</p>
+                        
+                        <!-- Accordion for codes -->
+                        <div class="space-y-4">
+                            <!-- Code 1: code.gs -->
+                            <div class="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+                                <button onclick="toggleCodeCollapse('code-gs')" class="w-full bg-slate-100 dark:bg-slate-800/50 px-4 py-3 text-left font-bold text-xs flex justify-between items-center text-slate-900 dark:text-white">
+                                    <span>1. Google Apps Script Code (code.gs)</span>
+                                    <i class="fa-solid fa-code"></i>
+                                </button>
+                                <div id="code-gs" class="hidden p-4 bg-slate-900 dark:bg-black overflow-x-auto">
+                                    <pre class="text-[10px] text-emerald-400 font-mono">
+/* GOOGLE APPS SCRIPT MIDDLEWARE WEB APP - ICT DIGITAL HUB API */
+function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Data");
+  if (!sheet) {
+    return ContentService.createTextOutput(JSON.stringify({error: "Sheet Data tidak wujud!"}))
+                         .setMimeType(ContentService.MimeType.JSON);
+  }
+  var data = sheet.getDataRange().getValues();
+  var rows = [];
+  var headers = data[0];
+  for (var i = 1; i < data.length; i++) {
+    var row = {};
+    for (var j = 0; j < headers.length; j++) {
+      row[headers[j]] = data[i][j];
+    }
+    rows.push(row);
+  }
+  return ContentService.createTextOutput(JSON.stringify(rows))
+                       .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var params = JSON.parse(e.postData.contents);
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Data");
+  var action = params.action;
+  
+  if (action === "add") {
+    var id = Utilities.getUuid();
+    var timestamp = new Date().toISOString();
+    sheet.appendRow([id, timestamp, params.type, params.field1, params.field2, params.field3]);
+    return ContentService.createTextOutput(JSON.stringify({success: true, id: id}))
+                         .setMimeType(ContentService.MimeType.JSON);
+  }
+  
+  if (action === "update") {
+    var data = sheet.getDataRange().getValues();
+    for (var i = 1; i < data.length; i++) {
+      if (data[i][0] === params.id) {
+        sheet.getCell(i + 1, 4).setValue(params.field1);
+        sheet.getCell(i + 1, 5).setValue(params.field2);
+        sheet.getCell(i + 1, 6).setValue(params.field3);
+        return ContentService.createTextOutput(JSON.stringify({success: true}))
+                             .setMimeType(ContentService.MimeType.JSON);
+      }
+    }
+  }
+  
+  if (action === "delete") {
+    var data = sheet.getDataRange().getValues();
+    for (var i = 1; i < data.length; i++) {
+      if (data[i][0] === params.id) {
+        sheet.deleteRow(i + 1);
+        return ContentService.createTextOutput(JSON.stringify({success: true}))
+                             .setMimeType(ContentService.MimeType.JSON);
+      }
+    }
+  }
+}</pre>
+                                </div>
+                            </div>
+
+                            <!-- Code 2: appsscript.json -->
+                            <div class="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+                                <button onclick="toggleCodeCollapse('appsscript-json')" class="w-full bg-slate-100 dark:bg-slate-800/50 px-4 py-3 text-left font-bold text-xs flex justify-between items-center text-slate-900 dark:text-white">
+                                    <span>2. Apps Script Configuration (appsscript.json)</span>
+                                    <i class="fa-solid fa-gears"></i>
+                                </button>
+                                <div id="appsscript-json" class="hidden p-4 bg-slate-900 dark:bg-black overflow-x-auto">
+                                    <pre class="text-[10px] text-emerald-400 font-mono">
+{
+  "timeZone": "Asia/Kuala_Lumpur",
+  "dependencies": {},
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "webapp": {
+    "access": "ANYONE_ANONYMOUS",
+    "executeAs": "USER_DEPLOYING"
+  }
+}</pre>
+                                </div>
+                            </div>
+
+                            <!-- Code 3: Google Sheet Structure -->
+                            <div class="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+                                <button onclick="toggleCodeCollapse('sheet-structure')" class="w-full bg-slate-100 dark:bg-slate-800/50 px-4 py-3 text-left font-bold text-xs flex justify-between items-center text-slate-900 dark:text-white">
+                                    <span>3. Google Sheet Column Layout (Struktur Lajur)</span>
+                                    <i class="fa-solid fa-table"></i>
+                                </button>
+                                <div id="sheet-structure" class="hidden p-6 bg-slate-50 dark:bg-slate-900/40 text-xs text-slate-600 dark:text-slate-300 leading-relaxed space-y-4">
+                                    <p>Sila bina Google Sheet baharu bernama <strong>ICT Digital Hub DB</strong>, dan pastikan sheet tab pertama dinamakan sebagai <strong>Data</strong>.</p>
+                                    <p>Bina Barisan Pertama (Headers) di Sheet Tab "Data" bermula dari lajur A sehingga F seperti berikut:</p>
+                                    <div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-lg font-mono text-center text-brand-600 dark:text-brand-400">
+                                        ID | Timestamp | Type | Field1 | Field2 | Field3
+                                    </div>
+                                    <ul class="list-disc pl-5 space-y-2">
+                                        <li><strong>ID</strong>: Pengecam unik auto-jana.</li>
+                                        <li><strong>Timestamp</strong>: Tarikh/Masa auto-jana sewaktu ditambah.</li>
+                                        <li><strong>Type</strong>: Jenis data ('announcement', 'statistic', 'plan', 'poster', dll).</li>
+                                        <li><strong>Field1</strong>: Parameter 1 (contoh: Tajuk atau Pautan Grafik).</li>
+                                        <li><strong>Field2</strong>: Parameter 2 (contoh: Penerangan atau Nilai Statistik).</li>
+                                        <li><strong>Field3</strong>: Parameter 3 (contoh: Kategori / Tarikh).</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Code 4: Deployment Guide -->
+                            <div class="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+                                <button onclick="toggleCodeCollapse('deploy-guide')" class="w-full bg-slate-100 dark:bg-slate-800/50 px-4 py-3 text-left font-bold text-xs flex justify-between items-center text-slate-900 dark:text-white">
+                                    <span>4. Panduan Lengkap Deployment & Sambungan API</span>
+                                    <i class="fa-solid fa-circle-info"></i>
+                                </button>
+                                <div id="deploy-guide" class="hidden p-6 bg-slate-50 dark:bg-slate-900/40 text-xs text-slate-600 dark:text-slate-300 leading-relaxed space-y-4">
+                                    <h4 class="font-bold text-slate-900 dark:text-white text-sm">Langkah 1: Setup Google Sheet & Apps Script</h4>
+                                    <ol class="list-decimal pl-5 space-y-1">
+                                        <li>Cipta Google Sheet baharu, rename tab kepada <code class="bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded text-rose-500">Data</code>, bina baris pertama (A-F): <code class="bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded text-rose-500">ID, Timestamp, Type, Field1, Field2, Field3</code>.</li>
+                                        <li>Pergi ke menu: <strong>Extensions &gt; Apps Script</strong>.</li>
+                                        <li>Padam kod sedia ada, tampal kod penuh daripada tab <strong>(1. Google Apps Script Code)</strong> di atas.</li>
+                                        <li>Klik ikon disket (Save). Klik <strong>Deploy &gt; New Deployment</strong>.</li>
+                                        <li>Pilih jenis (Gear icon): <strong>Web App</strong>. Set "Execute as" kepada <strong>Me</strong>, dan "Who has access" kepada <strong>Anyone</strong> (Supaya laman web ini boleh akses secara dinamik).</li>
+                                        <li>Klik <strong>Deploy</strong>, luluskan keizinan akses, salin URL Web App yang dijanakan.</li>
+                                    </ol>
+
+                                    <h4 class="font-bold text-slate-900 dark:text-white text-sm mt-4">Langkah 2: Sambungkan ke Laman Web Anda</h4>
+                                    <ol class="list-decimal pl-5 space-y-1">
+                                        <li>Kembali ke Panel Admin laman web ini &gt; Pilih subtab <strong>Sistem Keselamatan Admin</strong>.</li>
+                                        <li>Tampal URL Web App tadi ke dalam ruang input <strong>Apps Script URL (API_URL)</strong>.</li>
+                                        <li>Tandakan kotak <strong>"Aktifkan Sambungan Google Sheets API secara Live"</strong> dan klik Simpan.</li>
+                                        <li>Tahniah! Sekarang semua data diselaraskan terus ke dalam Google Sheet anda secara real-time!</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- CONTACT / ICT COORDINATOR SECTION -->
+    <section id="contact-section" class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 transition-colors py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
+            <div class="grid grid-cols-1 sm:grid-cols-3 items-center gap-6">
+                <!-- Penyelaras ICT Details -->
+                <div class="sm:col-span-2">
+                    <span class="text-[10px] uppercase font-bold tracking-widest text-slate-400 dark:text-slate-500">Penyelaras Rasmi ICT Sekolah</span>
+                    <h3 id="coord-display-name" class="heading-font text-lg font-bold text-slate-950 dark:text-white mt-1">En. Zariff Daniel</h3>
+                    <p id="coord-display-role" class="text-xs text-brand-600 dark:text-brand-400 font-semibold">Pegawai Penyelaras ICT Cemerlang</p>
+                    <div class="mt-3 flex flex-wrap gap-4 justify-center sm:justify-start text-xs text-slate-500 dark:text-slate-400">
+                        <span class="flex items-center"><i class="fa-solid fa-phone text-brand-500 mr-2"></i> <span id="coord-display-phone">+60123456789</span></span>
+                        <span class="flex items-center"><i class="fa-solid fa-building text-cyan-500 mr-2"></i> <span id="coord-display-station">Bilik Penyelaras ICT Makmal Utama</span></span>
+                    </div>
+                </div>
+                <!-- Action / Contact Buttons -->
+                <div class="flex justify-center sm:justify-end">
+                    <a id="coord-display-wa" href="https://wa.me/60123456789" target="_blank" class="inline-flex items-center space-x-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 hover:text-white text-xs font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-500/10 transition-all transform hover:-translate-y-0.5">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Hubungi WhatsApp Penyelaras</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p class="text-xs font-medium text-slate-500">&copy; 2026 Zariff Legacy. Hak Cipta Terpelihara</p>
+                <div class="flex space-x-4 text-sm">
+                    <a href="#" class="hover:text-white transition-colors">Utama</a>
+                    <span>&bull;</span>
+                    <a href="#" class="hover:text-white transition-colors">Keselamatan Siber</a>
+                    <span>&bull;</span>
+                    <a href="#" class="hover:text-white transition-colors">AI Hub</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FORM MODAL (ADD / UPDATE CONTENT DYNAMICALLY) -->
+    <div id="form-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-darkCard rounded-3xl border border-slate-100 dark:border-slate-800 p-8 w-full max-w-lg shadow-2xl relative transform transition-all">
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-4 mb-6">
+                <h3 id="form-modal-title" class="heading-font text-lg font-bold text-slate-950 dark:text-white">Tambah Data Baru</h3>
+                <button onclick="closeFormModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <!-- Dynamic Form Fields -->
+            <form id="dynamic-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                <input type="hidden" id="form-type">
+                <input type="hidden" id="form-id">
+                
+                <div id="field1-container">
+                    <label id="lbl-field1" class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mb-1.5">Tajuk / Judul</label>
+                    <input type="text" id="inp-field1" required class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 text-slate-950 dark:text-white">
+                </div>
+                
+                <div id="field2-container">
+                    <label id="lbl-field2" class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mb-1.5">Kandungan / Penerangan</label>
+                    <textarea id="inp-field2" rows="4" required class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 text-slate-950 dark:text-white"></textarea>
+                </div>
+                
+                <div id="field3-container">
+                    <label id="lbl-field3" class="block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mb-1.5">Kategori / Parameter</label>
+                    <input type="text" id="inp-field3" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 text-slate-950 dark:text-white">
+                </div>
+
+                <div class="flex justify-end space-x-3 pt-4">
+                    <button type="button" onclick="closeFormModal()" class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs px-5 py-3 rounded-xl transition-all">Batal</button>
+                    <button type="submit" class="bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs px-6 py-3 rounded-xl transition-all shadow-md">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADMIN LOGIN MODAL -->
+    <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-darkCard rounded-3xl border border-slate-100 dark:border-slate-800 p-8 w-full max-w-sm shadow-2xl relative">
+            <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-3">
+                    <i class="fa-solid fa-user-lock"></i>
+                </div>
+                <h3 class="heading-font text-lg font-bold text-slate-900 dark:text-white">Log Masuk Pentadbir</h3>
+                <p class="text-xs text-slate-400">Masukkan kelayakan admin untuk mentadbir kandungan ICT.</p>
+            </div>
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Username</label>
+                    <input type="text" id="login-username" required class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-950 dark:text-white focus:ring-2 focus:ring-brand-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Kata Laluan</label>
+                    <input type="password" id="login-password" required class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-950 dark:text-white focus:ring-2 focus:ring-brand-500">
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-brand-600 to-brand-700 text-white font-bold py-3.5 rounded-xl text-xs uppercase tracking-wider shadow-lg transition-all transform hover:-translate-y-0.5">Sahkan Kelayakan</button>
+            </form>
+            <!-- Toast error for modal -->
+            <p id="login-error-toast" class="hidden text-xs text-rose-500 font-semibold text-center mt-4"></p>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION TOAST -->
+    <div id="toast-notif" class="hidden fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center space-x-3 text-xs font-semibold animate-slide-in">
+        <span id="toast-icon" class="text-brand-500"><i class="fa-solid fa-circle-check text-base"></i></span>
+        <span id="toast-message">Operasi berjaya dilaksanakan!</span>
+    </div>
+
+    <!-- APPLICATION CODE & LOGIC -->
+    <script>
+        // System Config and Application State (Simulates API DB & dynamic local persistence)
+        let state = {
+            admin: {
+                username: "admin",
+                password: "admin123",
+                useAPI: false,
+                apiURL: ""
+            },
+            config: {
+                heroTitle: "Pusat Akses & Digitalisasi Sekolah",
+                heroSubtitle: "Gerbang pintar warga sekolah ke arah pemerkasaan literasi teknologi, inovasi pendidikan, dan kebestarian pembelajaran digital era global.",
+                visi: "Melahirkan modal insan kreatif, celik teknologi maklumat serta kompeten mendepani cabaran industri digital global masa hadapan.",
+                misi: "Menyediakan infrastruktur digital yang kondusif serta membudayakan teknologi dalam pengurusan, penyampaian, dan amalan pembelajaran aktif pelajar.",
+                coordinator: {
+                    name: "En. Zariff Daniel",
+                    role: "Pegawai Penyelaras ICT Cemerlang",
+                    phone: "+60123456789",
+                    station: "Bilik Penyelaras ICT Makmal Utama"
+                }
+            },
+            announcements: [
+                { id: "1", title: "Migrasi Sistem Pintar ICT Sekolah", desc: "Semua warga sekolah dipohon untuk menukar kata laluan ID DELIMa masing-masing demi mengelakkan pencerobohan siber.", date: "2026-07-16", category: "Kecemasan" },
+                { id: "2", title: "Bengkel ChatGPT & Pembelajaran Abad ke-21", desc: "Sesi perkongsian khas mengenai peranan pembantu kecerdasan buatan (AI) dalam persediaan projek SPM pelajar.", date: "2026-07-20", category: "Bengkel" }
+            ],
+            statistics: [
+                { id: "1", title: "Jumlah Komputer Aktif", value: "85 Unit", icon: "fa-computer" },
+                { id: "2", title: "Pengguna DELIMa Harian", value: "320 Sesi", icon: "fa-users" },
+                { id: "3", title: "Smartboard Pintar", value: "12 Bilik", icon: "fa-chalkboard-user" },
+                { id: "4", title: "Rangkaian Fiber", value: "500 Mbps", icon: "fa-wifi" }
+            ],
+            plans: [
+                { id: "1", title: "Mengemaskini perkakasan komputer makmal utama", type: "short-term" },
+                { id: "2", title: "Melancarkan Bulan Kesedaran Keselamatan Siber Sekolah", type: "short-term" },
+                { id: "3", title: "Mewujudkan bilik studio rakaman kandungan pembelajaran digital multimedia", type: "long-term" },
+                { id: "4", title: "Mencapai standard 100% integrasi ICT di semua kelas pembelajaran arus perdana", type: "long-term" }
+            ],
+            posters: [
+                { id: "1", title: "Asas Kebersihan Siber & Kata Laluan", category: "keselamatan", link: "https://placehold.co/400x300/1e3a8a/ffffff?text=Asas+Kebersihan+Siber" },
+                { id: "2", title: "Mengenali Komponen Perkakasan Komputer", category: "perkakasan", link: "https://placehold.co/400x300/1d4ed8/ffffff?text=Komponen+Komputer" },
+                { id: "3", title: "Etika & Akhlak Bersosial Media", category: "panduan", link: "https://placehold.co/400x300/0f766e/ffffff?text=Etika+Sosial+Media" }
+            ]
+        };
+
+        // Initialize state on start
+        window.addEventListener('DOMContentLoaded', () => {
+            loadLocalState();
+            syncFrontendUI();
+            if (state.admin.useAPI && state.admin.apiURL) {
+                fetchFromGoogleSheets();
+            }
+        });
+
+        // Toggle Dark/Light Mode
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            const icon = document.getElementById('theme-icon');
+            const iconMobile = document.getElementById('theme-icon-mobile');
+            
+            if (isDark) {
+                icon.className = "fa-solid fa-sun text-lg";
+                iconMobile.className = "fa-solid fa-sun";
+            } else {
+                icon.className = "fa-solid fa-moon text-lg";
+                iconMobile.className = "fa-solid fa-moon";
+            }
+        }
+
+        // Toggle mobile hamburger menu drawer
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-burger');
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.className = "fa-solid fa-bars text-2xl";
+            } else {
+                icon.className = "fa-solid fa-xmark text-2xl";
+            }
+        }
+
+        // Handle general Tab switching
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            // Show target
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            // Update desktop active styles
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.getAttribute('data-tab') === tabName) {
+                    btn.className = "nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-brand-600 dark:text-brand-500 bg-brand-50 dark:bg-brand-900/20";
+                } else {
+                    btn.className = "nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800";
+                }
+            });
+
+            // Update mobile drawer active styles
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                if (btn.getAttribute('data-tab') === tabName) {
+                    btn.className = "mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold text-brand-600 bg-brand-50 dark:bg-brand-900/20";
+                } else {
+                    btn.className = "mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300";
+                }
+            });
+        }
+
+        // Switch Tab specifically for Admin sidebar panel
+        function switchAdminSubTab(subTabName) {
+            document.querySelectorAll('.admin-panel-content').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            document.getElementById(`admin-sub-${subTabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.admin-subtab-btn').forEach(btn => {
+                if (btn.getAttribute('data-subtab') === subTabName) {
+                    btn.className = "admin-subtab-btn text-left w-full px-4 py-3 rounded-xl text-sm font-bold bg-brand-500 text-white flex items-center justify-between";
+                } else {
+                    btn.className = "admin-subtab-btn text-left w-full px-4 py-3 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between";
+                }
+            });
+        }
+
+        // Fallback Local Storage functions
+        function saveLocalState() {
+            localStorage.setItem('ict_digital_hub_state_legacy', JSON.stringify(state));
+        }
+
+        function loadLocalState() {
+            const saved = localStorage.getItem('ict_digital_hub_state_legacy');
+            if (saved) {
+                state = JSON.parse(saved);
+            }
+        }
+
+        // Notification popup builder
+        function showToast(message, type = "success") {
+            const toast = document.getElementById('toast-notif');
+            const icon = document.getElementById('toast-icon');
+            const msg = document.getElementById('toast-message');
+            
+            msg.innerText = message;
+            if (type === "success") {
+                icon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-500 text-base"></i>';
+            } else {
+                icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-rose-500 text-base"></i>';
+            }
+            
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Render data changes to visual elements
+        function syncFrontendUI() {
+            // Update Banner details
+            document.getElementById('hero-title').innerText = state.config.heroTitle;
+            document.getElementById('hero-subtitle').innerText = state.config.heroSubtitle;
+            document.getElementById('visi-text').innerText = state.config.visi;
+            document.getElementById('misi-text').innerText = state.config.misi;
+
+            // Admin inputs syncing
+            document.getElementById('inp-hero-title').value = state.config.heroTitle;
+            document.getElementById('inp-hero-subtitle').value = state.config.heroSubtitle;
+            document.getElementById('inp-visi').value = state.config.visi;
+            document.getElementById('inp-misi').value = state.config.misi;
+
+            // Penyelaras details
+            document.getElementById('coord-display-name').innerText = state.config.coordinator.name;
+            document.getElementById('profile-coordinator-name').innerText = state.config.coordinator.name;
+            document.getElementById('coord-display-role').innerText = state.config.coordinator.role;
+            document.getElementById('coord-display-phone').innerText = state.config.coordinator.phone;
+            document.getElementById('coord-display-station').innerText = state.config.coordinator.station;
+            document.getElementById('coord-display-wa').href = `https://wa.me/${state.config.coordinator.phone.replace(/[^0-9]/g, '')}`;
+
+            // Admin coordinator panel inputs syncing
+            document.getElementById('inp-coord-name').value = state.config.coordinator.name;
+            document.getElementById('inp-coord-role').value = state.config.coordinator.role;
+            document.getElementById('inp-coord-phone').value = state.config.coordinator.phone;
+            document.getElementById('inp-coord-station').value = state.config.coordinator.station;
+
+            // Security/Credential configurations inside panel
+            document.getElementById('inp-admin-username').value = state.admin.username;
+            document.getElementById('inp-admin-password').value = state.admin.password;
+            document.getElementById('inp-api-url').value = state.admin.apiURL;
+            document.getElementById('chk-use-api').checked = state.admin.useAPI;
+
+            // Render List Items
+            renderAnnouncements();
+            renderStatistics();
+            renderPlans();
+            renderPosters();
+        }
+
+        // Render Announcements
+        function renderAnnouncements() {
+            const grid = document.getElementById('announcements-grid');
+            const tbody = document.getElementById('table-announcements-body');
+            grid.innerHTML = '';
+            tbody.innerHTML = '';
+
+            state.announcements.forEach(item => {
+                // Card for Home tab
+                const card = document.createElement('div');
+                card.className = "bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-md hover:shadow-lg transition-all";
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-[10px] bg-brand-50 text-brand-600 dark:bg-brand-900/30 dark:text-brand-400 font-bold px-2.5 py-1 rounded-full uppercase">${item.category || 'Info'}</span>
+                        <span class="text-xs text-slate-400"><i class="fa-regular fa-calendar mr-1.5"></i>${item.date}</span>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white mb-2">${item.title}</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-light">${item.desc}</p>
+                `;
+                grid.appendChild(card);
+
+                // Row for Admin table
+                const row = document.createElement('tr');
+                row.className = "border-b border-slate-50 dark:border-slate-800/40 text-slate-700 dark:text-slate-300";
+                row.innerHTML = `
+                    <td class="py-3 px-4 font-semibold">${item.title}</td>
+                    <td class="py-3 px-4">${item.category || 'Info'}</td>
+                    <td class="py-3 px-4">${item.date}</td>
+                    <td class="py-3 px-4 text-center space-x-1.5">
+                        <button onclick="editItem('announcement', '${item.id}')" class="text-brand-500 hover:text-brand-700 font-bold"><i class="fa-solid fa-pen-to-square"></i></button>
+                        <button onclick="deleteItem('announcement', '${item.id}')" class="text-rose-500 hover:text-rose-700 font-bold"><i class="fa-solid fa-trash-can"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Render Statistics
+        function renderStatistics() {
+            const grid = document.getElementById('stats-grid');
+            const tbody = document.getElementById('table-statistics-body');
+            grid.innerHTML = '';
+            tbody.innerHTML = '';
+
+            state.statistics.forEach(item => {
+                // Card for Home tab
+                const card = document.createElement('div');
+                card.className = "bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-md flex items-center space-x-4";
+                card.innerHTML = `
+                    <div class="w-12 h-12 bg-gradient-to-tr from-brand-500 to-cyan-500 text-white rounded-xl flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid ${item.icon || 'fa-chart-line'}"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-400 font-medium block">${item.title}</span>
+                        <span class="heading-font text-2xl font-bold text-slate-900 dark:text-white leading-tight">${item.value}</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+
+                // Row for Admin Table
+                const row = document.createElement('tr');
+                row.className = "border-b border-slate-50 dark:border-slate-800/40 text-slate-700 dark:text-slate-300";
+                row.innerHTML = `
+                    <td class="py-3 px-4 font-semibold">${item.title}</td>
+                    <td class="py-3 px-4">${item.value}</td>
+                    <td class="py-3 px-4 font-mono">${item.icon || 'fa-chart-line'}</td>
+                    <td class="py-3 px-4 text-center space-x-1.5">
+                        <button onclick="editItem('statistic', '${item.id}')" class="text-brand-500 hover:text-brand-700 font-bold"><i class="fa-solid fa-pen-to-square"></i></button>
+                        <button onclick="deleteItem('statistic', '${item.id}')" class="text-rose-500 hover:text-rose-700 font-bold"><i class="fa-solid fa-trash-can"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Render Plans & Strategies
+        function renderPlans() {
+            const shortTermList = document.getElementById('plans-short-term');
+            const longTermList = document.getElementById('plans-long-term');
+            const tbody = document.getElementById('table-plans-body');
+            
+            shortTermList.innerHTML = '';
+            longTermList.innerHTML = '';
+            tbody.innerHTML = '';
+
+            state.plans.forEach(item => {
+                // Render List item inside Profile Tab
+                const div = document.createElement('div');
+                div.className = "bg-white dark:bg-darkCard p-4 rounded-xl shadow-sm border border-slate-200/50 dark:border-slate-800/50 flex items-start space-x-3";
+                div.innerHTML = `
+                    <span class="mt-1 bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 p-1.5 rounded-lg shrink-0">
+                        <i class="fa-solid fa-bullseye text-xs"></i>
+                    </span>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">${item.title}</p>
+                `;
+
+                if (item.type === 'short-term') {
+                    shortTermList.appendChild(div);
+                } else {
+                    longTermList.appendChild(div);
+                }
+
+                // Row for Admin Table
+                const row = document.createElement('tr');
+                row.className = "border-b border-slate-50 dark:border-slate-800/40 text-slate-700 dark:text-slate-300";
+                row.innerHTML = `
+                    <td class="py-3 px-4 font-semibold">${item.title}</td>
+                    <td class="py-3 px-4 capitalize">${item.type === 'short-term' ? 'Jangka Pendek' : 'Jangka Panjang'}</td>
+                    <td class="py-3 px-4 text-center space-x-1.5">
+                        <button onclick="editItem('plan', '${item.id}')" class="text-brand-500 hover:text-brand-700 font-bold"><i class="fa-solid fa-pen-to-square"></i></button>
+                        <button onclick="deleteItem('plan', '${item.id}')" class="text-rose-500 hover:text-rose-700 font-bold"><i class="fa-solid fa-trash-can"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Render Poster Gallery
+        function renderPosters() {
+            const grid = document.getElementById('posters-grid');
+            const tbody = document.getElementById('table-posters-body');
+            grid.innerHTML = '';
+            tbody.innerHTML = '';
+
+            state.posters.forEach(item => {
+                // Card grid for gallery tab
+                const card = document.createElement('div');
+                card.className = "poster-item bg-white dark:bg-darkCard rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all";
+                card.setAttribute('data-category', item.category);
+                card.innerHTML = `
+                    <img src="${item.link}" alt="${item.title}" class="w-full h-48 object-cover border-b border-slate-100 dark:border-slate-800" onerror="this.src='https://placehold.co/400x300/1e3a8a/ffffff?text=Poster+ICT'">
+                    <div class="p-5">
+                        <span class="text-[9px] font-bold text-brand-600 bg-brand-50 dark:bg-brand-900/30 dark:text-brand-400 px-2.5 py-1 rounded-full uppercase">${item.category}</span>
+                        <h4 class="font-bold text-slate-900 dark:text-white mt-2 text-sm">${item.title}</h4>
+                    </div>
+                `;
+                grid.appendChild(card);
+
+                // Row for Admin Table
+                const row = document.createElement('tr');
+                row.className = "border-b border-slate-50 dark:border-slate-800/40 text-slate-700 dark:text-slate-300";
+                row.innerHTML = `
+                    <td class="py-3 px-4 font-semibold">${item.title}</td>
+                    <td class="py-3 px-4 capitalize">${item.category}</td>
+                    <td class="py-3 px-4 truncate max-w-[150px] font-mono">${item.link}</td>
+                    <td class="py-3 px-4 text-center space-x-1.5">
+                        <button onclick="editItem('poster', '${item.id}')" class="text-brand-500 hover:text-brand-700 font-bold"><i class="fa-solid fa-pen-to-square"></i></button>
+                        <button onclick="deleteItem('poster', '${item.id}')" class="text-rose-500 hover:text-rose-700 font-bold"><i class="fa-solid fa-trash-can"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Filtering & Search functions for Poster Tab
+        function filterPosters(cat) {
+            document.querySelectorAll('.poster-filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-filter') === cat) {
+                    btn.className = "poster-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-brand-500 text-white shadow-lg shadow-brand-500/20";
+                } else {
+                    btn.className = "poster-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-darkCard text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800";
+                }
+            });
+
+            document.querySelectorAll('.poster-item').forEach(card => {
+                if (cat === 'semua' || card.getAttribute('data-category') === cat) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        function searchPosters() {
+            const query = document.getElementById('poster-search-input').value.toLowerCase();
+            document.querySelectorAll('.poster-item').forEach(card => {
+                const title = card.querySelector('h4').innerText.toLowerCase();
+                if (title.includes(query)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Password strength checker helper tool
+        function checkPasswordStrength() {
+            const pw = document.getElementById('pw-tester').value;
+            const bar = document.getElementById('strength-fill');
+            const label = document.getElementById('strength-label');
+            
+            if (pw.length === 0) {
+                bar.style.width = "0%";
+                label.innerText = "Tiada Input";
+                label.className = "text-xs font-bold uppercase text-slate-400";
+                return;
+            }
+
+            let score = 0;
+            if (pw.length >= 8) score++;
+            if (pw.length >= 12) score++;
+            if (/[A-Z]/.test(pw)) score++;
+            if (/[0-9]/.test(pw)) score++;
+            if (/[^A-Za-z0-9]/.test(pw)) score++;
+
+            if (score <= 2) {
+                bar.style.width = "30%";
+                bar.className = "h-full bg-rose-500 transition-all duration-300";
+                label.innerText = "Sangat Lemah";
+                label.className = "text-xs font-bold uppercase text-rose-500";
+            } else if (score <= 4) {
+                bar.style.width = "65%";
+                bar.className = "h-full bg-amber-500 transition-all duration-300";
+                label.innerText = "Sederhana Kuat";
+                label.className = "text-xs font-bold uppercase text-amber-500";
+            } else {
+                bar.style.width = "100%";
+                bar.className = "h-full bg-emerald-500 transition-all duration-300";
+                label.innerText = "Sangat Selamat";
+                label.className = "text-xs font-bold uppercase text-emerald-500";
+            }
+        }
+
+        // Admin Login verification process
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const user = document.getElementById('login-username').value;
+            const pass = document.getElementById('login-password').value;
+            const errorToast = document.getElementById('login-error-toast');
+
+            if (user === state.admin.username && pass === state.admin.password) {
+                closeAdminModal();
+                switchTab('admin');
+                showToast("Log masuk pentadbir berjaya disahkan!");
+                errorToast.classList.add('hidden');
+            } else {
+                errorToast.innerText = "Kombinasi Username atau Kata Laluan tidak sah!";
+                errorToast.classList.remove('hidden');
+            }
+        }
+
+        function openAdminModal() {
+            document.getElementById('admin-login-modal').classList.remove('hidden');
+        }
+
+        function closeAdminModal() {
+            document.getElementById('admin-login-modal').classList.add('hidden');
+            document.getElementById('login-username').value = '';
+            document.getElementById('login-password').value = '';
+        }
+
+        function logoutAdmin() {
+            switchTab('utama');
+            showToast("Log keluar berjaya.");
+        }
+
+        // SAVE GENERAL CONFIGURATION INFO
+        function saveBannerConfig() {
+            state.config.heroTitle = document.getElementById('inp-hero-title').value;
+            state.config.heroSubtitle = document.getElementById('inp-hero-subtitle').value;
+            state.config.visi = document.getElementById('inp-visi').value;
+            state.config.misi = document.getElementById('inp-misi').value;
+
+            // Penyelaras update
+            state.config.coordinator.name = document.getElementById('inp-coord-name').value;
+            state.config.coordinator.role = document.getElementById('inp-coord-role').value;
+            state.config.coordinator.phone = document.getElementById('inp-coord-phone').value;
+            state.config.coordinator.station = document.getElementById('inp-coord-station').value;
+
+            saveLocalState();
+            syncFrontendUI();
+            showToast("Banner Utama & Maklumat Penyelaras berjaya disimpan.");
+            
+            if (state.admin.useAPI) {
+                pushConfigToGoogleSheets();
+            }
+        }
+
+        // SAVE ADMIN CREDENTIALS & API URL SETTINGS
+        function saveAdminCredentialsAndAPI() {
+            state.admin.username = document.getElementById('inp-admin-username').value;
+            state.admin.password = document.getElementById('inp-admin-password').value;
+            state.admin.apiURL = document.getElementById('inp-api-url').value;
+            state.admin.useAPI = document.getElementById('chk-use-api').checked;
+
+            saveLocalState();
+            syncFrontendUI();
+            showToast("Kredensial Admin & Integrasi API berjaya disimpan.");
+
+            if (state.admin.useAPI && state.admin.apiURL) {
+                fetchFromGoogleSheets();
+            }
+        }
+
+        // OPEN ADD/UPDATE DYNAMIC FORM MODAL
+        function openFormModal(type, itemId = null) {
+            const modal = document.getElementById('form-modal');
+            const title = document.getElementById('form-modal-title');
+            const formType = document.getElementById('form-type');
+            const formId = document.getElementById('form-id');
+
+            // Setup input references
+            const inp1 = document.getElementById('inp-field1');
+            const inp2 = document.getElementById('inp-field2');
+            const inp3 = document.getElementById('inp-field3');
+
+            const lbl1 = document.getElementById('lbl-field1');
+            const lbl2 = document.getElementById('lbl-field2');
+            const lbl3 = document.getElementById('lbl-field3');
+
+            const con3 = document.getElementById('field3-container');
+
+            // Reset
+            inp1.value = '';
+            inp2.value = '';
+            inp3.value = '';
+            formId.value = '';
+            formType.value = type;
+            con3.classList.remove('hidden');
+
+            // Form configuration by content type
+            if (type === 'announcement') {
+                title.innerText = itemId ? "Kemaskini Pengumuman" : "Tambah Pengumuman";
+                lbl1.innerText = "Tajuk Pengumuman";
+                lbl2.innerText = "Butiran/Penerangan Pengumuman";
+                lbl3.innerText = "Kategori (cth: Kecemasan, Info, Aktiviti)";
+                
+                if (itemId) {
+                    const item = state.announcements.find(x => x.id === itemId);
+                    formId.value = item.id;
+                    inp1.value = item.title;
+                    inp2.value = item.desc;
+                    inp3.value = item.category;
+                }
+            } 
+            else if (type === 'statistic') {
+                title.innerText = itemId ? "Kemaskini Indikator Statistik" : "Tambah Indikator Statistik";
+                lbl1.innerText = "Tajuk Indikator Digital";
+                lbl2.innerText = "Nilai Statistik (cth: 85 Unit, 500 Mbps)";
+                lbl3.innerText = "Ikon FontAwesome (cth: fa-computer, fa-wifi, fa-users)";
+                
+                if (itemId) {
+                    const item = state.statistics.find(x => x.id === itemId);
+                    formId.value = item.id;
+                    inp1.value = item.title;
+                    inp2.value = item.value;
+                    inp3.value = item.icon;
+                }
+            }
+            else if (type === 'plan') {
+                title.innerText = itemId ? "Kemaskini Perancangan" : "Tambah Perancangan";
+                lbl1.innerText = "Program / Strategik";
+                lbl2.innerText = "Slaid Ringkasan Tindakan";
+                lbl3.innerText = "Jenis Tindakan (cth: short-term ATAU long-term)";
+                
+                if (itemId) {
+                    const item = state.plans.find(x => x.id === itemId);
+                    formId.value = item.id;
+                    inp1.value = item.title;
+                    inp2.value = "Default plan details"; // Placeholder for desc
+                    inp3.value = item.type;
+                }
+            }
+            else if (type === 'poster') {
+                title.innerText = itemId ? "Kemaskini Poster IT" : "Tambah Poster IT";
+                lbl1.innerText = "Tajuk Poster Grafik";
+                lbl2.innerText = "Pautan URL Gambar Poster";
+                lbl3.innerText = "Kategori Poster (cth: panduan, perkakasan, keselamatan)";
+                
+                if (itemId) {
+                    const item = state.posters.find(x => x.id === itemId);
+                    formId.value = item.id;
+                    inp1.value = item.title;
+                    inp2.value = item.link;
+                    inp3.value = item.category;
+                }
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeFormModal() {
+            document.getElementById('form-modal').classList.add('hidden');
+        }
+
+        // HANDLE SUBMISSION OF THE DYNAMIC FORM (CRUD: CREATE / UPDATE)
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const type = document.getElementById('form-type').value;
+            const id = document.getElementById('form-id').value;
+
+            const val1 = document.getElementById('inp-field1').value;
+            const val2 = document.getElementById('inp-field2').value;
+            const val3 = document.getElementById('inp-field3').value;
+
+            if (type === 'announcement') {
+                if (id) {
+                    // Update
+                    const index = state.announcements.findIndex(x => x.id === id);
+                    state.announcements[index] = { id, title: val1, desc: val2, date: new Date().toISOString().split('T')[0], category: val3 };
+                    showToast("Pengumuman berjaya dikemaskini.");
+                } else {
+                    // Create
+                    const newItem = { id: Date.now().toString(), title: val1, desc: val2, date: new Date().toISOString().split('T')[0], category: val3 };
+                    state.announcements.unshift(newItem);
+                    showToast("Pengumuman baru berjaya ditambah.");
+                }
+            } 
+            else if (type === 'statistic') {
+                if (id) {
+                    const index = state.statistics.findIndex(x => x.id === id);
+                    state.statistics[index] = { id, title: val1, value: val2, icon: val3 };
+                    showToast("Statistik berjaya dikemaskini.");
+                } else {
+                    const newItem = { id: Date.now().toString(), title: val1, value: val2, icon: val3 };
+                    state.statistics.push(newItem);
+                    showToast("Statistik baru berjaya ditambah.");
+                }
+            }
+            else if (type === 'plan') {
+                if (id) {
+                    const index = state.plans.findIndex(x => x.id === id);
+                    state.plans[index] = { id, title: val1, type: val3 };
+                    showToast("Rancangan berjaya dikemaskini.");
+                } else {
+                    const newItem = { id: Date.now().toString(), title: val1, type: val3 };
+                    state.plans.push(newItem);
+                    showToast("Rancangan baru berjaya ditambah.");
+                }
+            }
+            else if (type === 'poster') {
+                if (id) {
+                    const index = state.posters.findIndex(x => x.id === id);
+                    state.posters[index] = { id, title: val1, link: val2, category: val3 };
+                    showToast("Poster IT berjaya dikemaskini.");
+                } else {
+                    const newItem = { id: Date.now().toString(), title: val1, link: val2, category: val3 };
+                    state.posters.push(newItem);
+                    showToast("Poster IT baru berjaya ditambah.");
+                }
+            }
+
+            saveLocalState();
+            syncFrontendUI();
+            closeFormModal();
+
+            // Push to Google Sheets if integrated
+            if (state.admin.useAPI) {
+                pushItemToGoogleSheets(type, id ? "update" : "add", { id, val1, val2, val3 });
+            }
+        }
+
+        // EDITING TRIGGERS
+        function editItem(type, id) {
+            openFormModal(type, id);
+        }
+
+        // DELETING TRIGGERS
+        function deleteItem(type, id) {
+            if (!confirm("Adakah anda benar-benar ingin memadam item ini?")) return;
+
+            if (type === 'announcement') {
+                state.announcements = state.announcements.filter(x => x.id !== id);
+            } else if (type === 'statistic') {
+                state.statistics = state.statistics.filter(x => x.id !== id);
+            } else if (type === 'plan') {
+                state.plans = state.plans.filter(x => x.id !== id);
+            } else if (type === 'poster') {
+                state.posters = state.posters.filter(x => x.id !== id);
+            }
+
+            saveLocalState();
+            syncFrontendUI();
+            showToast("Item berjaya dipadam!");
+
+            if (state.admin.useAPI) {
+                pushItemToGoogleSheets(type, "delete", { id });
+            }
+        }
+
+        // Developer center visual codes toggle helper
+        function toggleCodeCollapse(codeId) {
+            const block = document.getElementById(codeId);
+            block.classList.toggle('hidden');
+        }
+
+        // FETCH DATA DYNAMICALLY FROM THE LIVE GOOGLE SHEETS
+        async function fetchFromGoogleSheets() {
+            if (!state.admin.apiURL) return;
+            try {
+                showToast("Menyambung dengan Google Sheet Database...", "success");
+                const res = await fetch(state.admin.apiURL);
+                if (!res.ok) throw new Error("Maklumbalas API Gagal.");
+                const data = await res.json();
+                
+                if (data && data.length > 0) {
+                    // Restructure API sheet arrays based on DB 'Type' and Map back to Application State
+                    const announcementsDB = [];
+                    const statisticsDB = [];
+                    const plansDB = [];
+                    const postersDB = [];
+
+                    data.forEach(row => {
+                        if (row.Type === 'announcement') {
+                            announcementsDB.push({ id: row.ID, title: row.Field1, desc: row.Field2, date: row.Timestamp.split('T')[0], category: row.Field3 });
+                        } else if (row.Type === 'statistic') {
+                            statisticsDB.push({ id: row.ID, title: row.Field1, value: row.Field2, icon: row.Field3 });
+                        } else if (row.Type === 'plan') {
+                            plansDB.push({ id: row.ID, title: row.Field1, type: row.Field3 });
+                        } else if (row.Type === 'poster') {
+                            postersDB.push({ id: row.ID, title: row.Field1, link: row.Field2, category: row.Field3 });
+                        } else if (row.Type === 'config') {
+                            state.config.heroTitle = row.Field1;
+                            state.config.heroSubtitle = row.Field2;
+                        }
+                    });
+
+                    if (announcementsDB.length > 0) state.announcements = announcementsDB;
+                    if (statisticsDB.length > 0) state.statistics = statisticsDB;
+                    if (plansDB.length > 0) state.plans = plansDB;
+                    if (postersDB.length > 0) state.posters = postersDB;
+
+                    saveLocalState();
+                    syncFrontendUI();
+                    showToast("Infrastruktur diselaraskan dari Google Sheets!");
+                }
+            } catch (err) {
+                console.error(err);
+                showToast("Gagal menyambung API Sheets. Mod Sandaran Tempatan Aktif.", "error");
+            }
+        }
+
+        // PUSH SYSTEM DYNAMIC CONFIGS BACK TO GOOGLE SHEETS
+        async function pushConfigToGoogleSheets() {
+            if (!state.admin.apiURL) return;
+            try {
+                await fetch(state.admin.apiURL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: "add",
+                        type: "config",
+                        field1: state.config.heroTitle,
+                        field2: state.config.heroSubtitle,
+                        field3: "HeroConfig"
+                    })
+                });
+            } catch(e) {
+                console.error(e);
+            }
+        }
+
+        // POST / UPDATE / DELETE ITEM TO LIVE APPS SCRIPT MIDDLEWARE API
+        async function pushItemToGoogleSheets(type, action, data) {
+            if (!state.admin.apiURL) return;
+            try {
+                const payload = {
+                    action: action,
+                    id: data.id,
+                    type: type,
+                    field1: data.val1 || '',
+                    field2: data.val2 || '',
+                    field3: data.val3 || ''
+                };
+
+                await fetch(state.admin.apiURL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                showToast("Pangkalan data Google Sheets dikemaskini secara live!");
+            } catch (err) {
+                console.error(err);
+                showToast("Gagal menyegerakan Google Sheet. Disimpan dalam Cache Tempatan.", "error");
+            }
+        }
+    </script>
+</body>
+</html>
